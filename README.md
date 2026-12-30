@@ -117,7 +117,7 @@ These external payloads are stable and intentionally minimal.
 
 ## Active Character Metadata
 
-The selected character is stored in player metadata key:
+The selected character is stored, serialized, in player metadata key:
 
 `opencore.characters.active`
 
