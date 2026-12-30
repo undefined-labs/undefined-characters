@@ -53,6 +53,13 @@ class MockPlayer {
   }
 }
 
+/** FiveM exports copy arguments as plain data, so class instances arrive without their getters. */
+class CrossResourcePlayer extends MockPlayer {
+  override setMeta(key: string, value: unknown): void {
+    super.setMeta(key, JSON.parse(JSON.stringify(value)))
+  }
+}
+
 describe('CharactersService', () => {
   it('enforces slot limit when creating a character', async () => {
     const store = new InMemoryCharacterStore()
@@ -99,6 +106,25 @@ describe('CharactersService', () => {
 
     const active = player.getMeta<Character>(ACTIVE_CHARACTER_META_KEY)
     expect(active?.id).toBe(character.id)
+  })
+
+  it('keeps every field of the active character when player metadata crosses resources', async () => {
+    const service = new Characters(
+      new InMemoryCharacterStore(),
+      new FixedSlotPolicy(2),
+      new DefaultDeletionPolicy(),
+    )
+    const character = await service.create('acc:1', {
+      name: { first: 'Kai', last: 'Export' },
+      appearanceId: 'appearance-1',
+      metadata: { job: 'mechanic' },
+    })
+    const player = new CrossResourcePlayer({ clientID: 31, accountID: 'acc:1' })
+
+    const selected = await service.select(player as unknown as Player, character.id)
+
+    const active = service.getActive(player as unknown as Player)
+    expect(active?.serialize()).toEqual(selected.serialize())
   })
 
   it('emits created event through internal library bus', async () => {

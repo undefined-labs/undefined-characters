@@ -128,7 +128,7 @@ export class Characters {
     character.touchLastPlayed(new Date())
     await this.store.update(character)
 
-    player.setMeta(ACTIVE_CHARACTER_META_KEY, character)
+    player.setMeta(ACTIVE_CHARACTER_META_KEY, character.serialize())
 
     emitCharactersSelected({
       player,

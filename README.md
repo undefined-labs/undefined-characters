@@ -117,9 +117,11 @@ These external payloads are stable and intentionally minimal.
 
 ## Active Character Metadata
 
-The selected character is stored in player metadata key:
+The selected character is stored as a `SerializedCharacter` in player metadata key:
 
 `opencore.characters.active`
+
+It is a snapshot from `select()`. A later `update()` changes the store, not the snapshot. To refresh it, call `select()` again.
 
 Use `CharactersService.getActive(player)` and `CharactersService.clearActive(player)` to manage this state.
 
