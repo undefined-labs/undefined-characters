@@ -76,7 +76,7 @@ If `CharacterStoreContract` is not registered before `install()`, the module thr
 - Slot checks are enforced on `create` through `CharacterSlotPolicyContract`.
 - Ownership checks are enforced on `update`, `delete`, and `select`.
 - Deletion policy check is enforced on `delete`.
-- Active character metadata key is `opencore.characters.active`.
+- Active character metadata key is `opencore.characters.active`. It holds a `SerializedCharacter` snapshot from `select()`, which `update()` does not refresh.
 
 ## Policies
 
